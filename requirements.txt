@@ -3,13 +3,15 @@ uvicorn[standard]==0.34.2 # to launch the fastAPI server
 jinja2==3.1.6 # to render HTML templates for the frontend, dependenct package of fastAPI
 pydantic-settings==2.8.1 # to manage application settings; application configuration management 
 # Environment variable management # Env credentials management through config file
-boto3==1.37.38 # to interact with AWS services
+boto3==1.37.38 # to interact with AWS services (S3 uploads)
 psycopg[binary,pool]==3.2.6 # to connect to PostgreSQL database
 pypdf==5.4.0 # to work with PDF files
 python-docx==1.1.2 # to work with DOCX files
-httpx==0.28.1 # to make HTTP requests # send request to bedrock and other external services
+httpx==0.28.1 # to make HTTP requests to external services
 langgraph>=0.2,<2 # for language graph functionality # for RAG orchestration and agent orchestration
 pinecone>=5,<9 # for Pinecone vector database integration
+langchain-groq>=1.2,<2 # ChatGroq client for the Groq LLM (openai/gpt-oss-120b)
+huggingface_hub>=1.0,<3 # Hugging Face Inference API for BAAI/bge-m3 embeddings
 
 python-dotenv==1.0.1 # to manage environment variables
 

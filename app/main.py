@@ -20,7 +20,7 @@ initialize()
 
 
 BASE=Path(__file__).resolve().parent
-app=FastAPI(title='Atlas Enterprise RAG',docs_url='/api/docs')
+app=FastAPI(title='Edex Enterprise RAG',docs_url='/api/docs')
 app.mount('/static',StaticFiles(directory=BASE/'static'),name='static')
 templates=Jinja2Templates(directory=BASE/'templates')
 
@@ -182,4 +182,4 @@ def guardrail_metrics(p:Principal=Depends(principal)):
         rows=conn.execute("""SELECT action,count(*) AS total FROM audit_events
             WHERE tenant_id=%s AND action IN ('guardrail_input_blocked','guardrail_output_blocked')
             GROUP BY action ORDER BY action""",(p.tenant,)).fetchall()
-    return {'events':rows,'mode':'deterministic_demo','managed_bedrock_guardrails':False}
+    return {'events':rows,'mode':'deterministic_demo','managed_llm_guardrails':False}

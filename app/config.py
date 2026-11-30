@@ -9,16 +9,20 @@ class Settings(BaseSettings):
     aws_secret_access_key:str=''
     s3_bucket:str=''
     database_url:str=''  # Render PostgreSQL External Database URL
-    bedrock_embed_model:str='amazon.titan-embed-text-v2:0'
-    bedrock_chat_model:str='amazon.nova-lite-v1:0'
-    embed_dim:int=1024
+    #bedrock_embed_model:str='amazon.titan-embed-text-v2:0'
+    #bedrock_chat_model:str='amazon.nova-lite-v1:0'
+    groq_api_key:str=''
+    groq_chat_model:str='openai/gpt-oss-120b'
+    hf_token:str=''
+    hf_embed_model:str='BAAI/bge-m3'
+    embed_dim:int=1024            # bge-m3 is also 1024, so this stays the same
     max_upload_bytes:int=10485760
     pinecone_api_key:str=''
-    pinecone_index_name:str='edex-enterprise-ai-index'
+    pinecone_index_name:str='edex-bge-m3-index'
     pinecone_cloud:str='aws'
     pinecone_region:str='us-east-1'
     pinecone_ready_timeout:int=180
-    min_relevance:float=0.25
+    min_relevance:float=0.45  # tuned for bge-m3 cosine scores
     hitl_enabled:bool=True
     memory_turns:int=6
 

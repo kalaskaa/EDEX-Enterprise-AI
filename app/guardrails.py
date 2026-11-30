@@ -13,7 +13,8 @@ INJECTION = [
 SENSITIVE_OUTPUT = [
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", re.I),
     re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
-    re.compile(r"(?i)\b(?:aws_secret_access_key|pinecone_api_key|database_url)\s*[:=]\s*\S+"),
+    re.compile(r"\b(?:gsk_|hf_)[A-Za-z0-9]{20,}\b"),  # Groq / Hugging Face API keys
+    re.compile(r"(?i)\b(?:aws_secret_access_key|pinecone_api_key|groq_api_key|hf_token|database_url)\s*[:=]\s*\S+"),
     re.compile(r"(?i)\b(?:password|api[_ -]?key|secret[_ -]?key)\s*[:=]\s*[\"']?[^\s\"']{12,}"),
 ]
 
