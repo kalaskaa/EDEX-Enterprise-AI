@@ -1,5 +1,5 @@
 
-name: Edex Enterprise AI CI/CD New
+name: Edex Enterprise AI CI/CD New V2
 
 on:
   push:
