@@ -11,7 +11,8 @@ httpx==0.28.1 # to make HTTP requests to external services
 langgraph>=0.2,<2 # for language graph functionality # for RAG orchestration and agent orchestration
 pinecone>=5,<9 # for Pinecone vector database integration
 langchain-groq>=1.2,<2 # ChatGroq client for the Groq LLM (openai/gpt-oss-120b)
-huggingface_hub>=1.0,<3 # Hugging Face Inference API for BAAI/bge-m3 embeddings
+huggingface_hub>=1.0,<3 # downloads the BAAI/bge-m3 model files from Hugging Face
+sentence-transformers>=5,<7 # runs BAAI/bge-m3 locally on CPU (install torch CPU-only first, see docs)
 
 python-dotenv==1.0.1 # to manage environment variables
 

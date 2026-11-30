@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     groq_chat_model:str='openai/gpt-oss-120b'
     hf_token:str=''
     hf_embed_model:str='BAAI/bge-m3'
+    embed_model_path:str=''  # local folder with bge-m3 (e.g. C:\hf-models\bge-m3); empty = download from Hub
     embed_dim:int=1024            # bge-m3 is also 1024, so this stays the same
     max_upload_bytes:int=10485760
     pinecone_api_key:str=''
@@ -22,7 +23,7 @@ class Settings(BaseSettings):
     pinecone_cloud:str='aws'
     pinecone_region:str='us-east-1'
     pinecone_ready_timeout:int=180
-    min_relevance:float=0.45  # tuned for bge-m3 cosine scores
+    min_relevance:float=0.55  # bge-m3: unrelated text scores ~0.45-0.50, related ~0.7+
     hitl_enabled:bool=True
     memory_turns:int=6
 
