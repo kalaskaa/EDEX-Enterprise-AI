@@ -270,12 +270,14 @@ Build the image:
 docker build -t Edex-enterprise-ai:local .
 ```
 
+# Important :
 Run it locally:
 
 ```bash
 docker run --rm --name Edex-enterprise-ai \
   --env-file .env -p 8000:8000 Edex-enterprise-ai:local
 ```
+
 
 On Linux, if using an AWS profile instead of environment credentials, provide credentials through a secure supported mechanism. For the EC2 deployment, the container should use the instance role's credentials.
 
